@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do me</title>
+    <link rel="stylesheet" href="imageintobutton.css">
+    <style>
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #f7fff0; }
+        .screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 600ms ease;
+        }
+        #screen-one { transform: translateX(0); }
+        #screen-two { transform: translateX(100%); background: #fff0f5; }
+        #screen-three { transform: translateX(100%); background: #f0f4ff; }
+        #screen-four { transform: translateX(100%); background: #f7fff0; }
+        #screen-five { transform: translateX(100%); background: #fff5f0; }
+        .back-button { position: relative; z-index: 1; }
+        .action-row { display: flex; align-items: center; justify-content: center; gap: 16px; }
+        body.show-second #screen-one,
+        body.show-third #screen-one,
+        body.show-fourth #screen-one,
+        body.show-fifth #screen-one { transform: translateX(-100%); }
+        body.show-second #screen-two { transform: translateX(0); }
+        body.show-third #screen-three { transform: translateX(0); }
+        body.show-fourth #screen-four { transform: translateX(0); }
+        body.show-fifth #screen-five { transform: translateX(0); }
+        .background-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+    </style>
+</head>
+<body>
+    <main id="screen-one" class="screen">
+        <img class="background-image" src="shu1.png" alt=""/>
+       <img src="shy.gif" alt=""/>
+        <h1>Do you love me?😁🥀</h1>
+        <div class="container">
+            <button class="btn" id="yes-button" type="button">Yes</button>
+            <button class="btn1" id="no-button" type="button">No</button>
+        </div>
+    </main>
+    <section id="screen-two" class="screen" aria-hidden="true">
+         <img class="background-image" src="nature.jpg" alt=""/>
+        <img src="happy.gif" alt=""/>
+        <h1>Ho ki kyaa hoo...💘</h1>
+        <p>Don't be afraid to give love another chance. <br>
+     You don't have to overthink everything or worry about what might happen.<br>
+   Let's take things slowly, understand each other, and create something beautiful together.<br>
+       I just want you to feel comfortable, happy, and certain about us.🥀</p>
+        <button class="btn" id="next-button" type="button">Next</button>
+    </section>
+    <section id="screen-three" class="screen" aria-hidden="true">
+         <img class="background-image" src="noo.jpg" alt=""/>
+        <img src="sad.gif" alt=""/>
+        <h1>Arrey yesto navanana hauuu plzz!🥺</h1>
+        <p>No.... ta navana yrr.</p>
+        <div class="action-row">
+            <button class="btn" id="no-next-button" type="button">Next</button>
+            <button class="btn back-button" type="button" data-back>Back</button>
+        </div>
+    </section>
+    <section id="screen-four" class="screen" aria-hidden="true">
+        <img class="background-image" src="hand.jpg" alt=""/>
+        <img src="marry.gif" alt=""/>
+        <h1>So, Will you marry me?❤️</h1>
+        <div class="paragraph">
+        <p>Sapana dekhnu ra teslai sakar parnu ma farak hunxa,<br>
+         tara kunai sapana lai reality ma convert garna sapana dekhnai parni hunxa,<br>
+            mero lagi hjr tei sapana hoo. Hjr lai sadaiii khusi rakhna sakxu ta vanna sakdaina.<br>
+            Tara yeti vanna sakxu ma hjrko aasu ko karand huney xaina. Hjrlai future ko tension hunxa vaney pani<br>
+            ma sadai hjrko sapana aru pura garna ra sath dina harek kosis garney xu.<br>
+             Hjrko koi koi........🥲
+             
+        </p>
+        </div>
+    </section>
+    <section id="screen-five" class="screen" aria-hidden="true">
+        <img class="background-image" src="scared.jpg" alt=""/>
+        <img src="cry.gif" alt=""/>
+        <h1>Yeti Saroo ta nagarnu na yrr!😭</h1>
+        <p> Thikaiii Kuram laaa aajai kuram laa, tara late nagarnu holaa, <br>
+            Samaye kaile k hunxa kasailai thaha hudaina,<br>
+             &nbsp;&nbsp;I'm still waiting rose......💛<br>
+            BTW back garerw "YES" ma ni jana saknu hunxa haii😁❤</p>
+        <button class="btn back-button" type="button" data-back>Back</button>
+    </section>
+    <script>
+        document.getElementById('yes-button').addEventListener('click', function () {
+            document.body.classList.remove('show-third', 'show-fourth');
+            document.body.classList.add('show-second');
+            document.getElementById('screen-two').setAttribute('aria-hidden', 'false');
+        });
+
+        document.getElementById('next-button').addEventListener('click', function () {
+            document.body.classList.remove('show-second');
+            document.body.classList.add('show-fourth');
+            document.getElementById('screen-two').setAttribute('aria-hidden', 'true');
+            document.getElementById('screen-four').setAttribute('aria-hidden', 'false');
+        });
+
+        document.getElementById('no-button').addEventListener('click', function () {
+            document.body.classList.remove('show-second', 'show-fourth', 'show-fifth');
+            document.body.classList.add('show-third');
+            document.getElementById('screen-two').setAttribute('aria-hidden', 'true');
+            document.getElementById('screen-three').setAttribute('aria-hidden', 'false');
+        });
+
+        document.getElementById('no-next-button').addEventListener('click', function () {
+            document.body.classList.remove('show-third');
+            document.body.classList.add('show-fifth');
+            document.getElementById('screen-three').setAttribute('aria-hidden', 'true');
+            document.getElementById('screen-five').setAttribute('aria-hidden', 'false');
+        });
+
+        document.querySelectorAll('[data-back]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                document.body.classList.remove('show-second', 'show-third', 'show-fourth', 'show-fifth');
+                document.getElementById('screen-two').setAttribute('aria-hidden', 'true');
+                document.getElementById('screen-three').setAttribute('aria-hidden', 'true');
+                document.getElementById('screen-four').setAttribute('aria-hidden', 'true');
+                document.getElementById('screen-five').setAttribute('aria-hidden', 'true');
+                document.getElementById('screen-one').removeAttribute('aria-hidden');
+            });
+        });
+    </script>
+</body>
+</html>
